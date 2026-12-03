@@ -467,6 +467,9 @@ http.createServer(async (req, res) => {
       if (req.method === 'GET' && url.pathname === '/') { res.writeHead(303, { Location: '/login' }); return res.end(); }
       return json(res, 401, { result: 'Sign in first.' });
     }
+  } else if (env.RAILWAY_ENVIRONMENT || env.PUBLIC_URL) {
+    // On the internet without a dashboard password: never show student data.
+    return json(res, 503, { result: 'Dashboard locked: set DASHBOARD_PASSWORD in the host settings.' });
   } else if (viaTunnel) { record({ action: 'wrong address', input: `${req.method} ${url.pathname}`, result: 'Sarvam called an address that is not /action, check the tool URL', refused: true }); return json(res, 404, { result: 'Not found' }); }
 
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true });
