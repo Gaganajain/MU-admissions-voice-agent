@@ -1,0 +1,11 @@
+{
+  "name": "admissions-voice-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node setup.js",
+    "go": "node start.js"
+  }
+}

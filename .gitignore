@@ -1,0 +1,11 @@
+**/.env
+**/students.csv
+**/leads.json
+**/callbacks.json
+**/calls.json
+**/call-status.json
+**/transcripts/
+**/last-*.json
+**/tunnel-url.txt
+**/logo.*
+node_modules/

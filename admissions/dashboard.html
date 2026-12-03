@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admissions voice agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --paper: #F5F5F5;
+    --surface: #FFFFFF;
+    --line: #E4E4E4;
+    --slate: #5C5C5C;
+    --marigold: #000000;
+    --marigold-soft: #F1F1F1;
+    --teal: #1F7A4D;
+    --teal-soft: #E7F4EC;
+    --rose: #B4233C;
+    --rose-soft: #FBE7EA;
+    --font: "Plus Jakarta Sans", "Mukta", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--paper); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid #000; outline-offset: 2px; border-radius: 6px; }
+
+  /* ---------- header ---------- */
+  .top { background: #000; color: #fff; padding: 16px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { height: 34px; width: auto; display: block; }
+  .brand .name { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+  .brand .divider { width: 1px; height: 26px; background: #3A3A3A; }
+  .top h1 { margin: 0; font-size: 17px; font-weight: 500; color: #D9D9D9; }
+  .top .number { color: #A8A8A8; font-size: 14px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #fff; font-weight: 500; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; }
+  .chips { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 4px 12px; border-radius: 99px; border: 1px solid #3A3A3A; color: #CFCFCF; }
+  .chip.ok { border-color: #2E6B4C; color: #9BE3BB; }
+  .chip.warn { border-color: #6B5A2E; color: #F0D9A0; }
+  .top button { background: #fff; color: #000; border-color: #fff; border-radius: 99px; font-weight: 600; }
+  .top button:hover { background: #E8E8E8; border-color: #E8E8E8; }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding: 24px clamp(20px, 4vw, 48px) 0; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+  .stat b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 14px; color: var(--slate); }
+  .stat.attention { background: #000; border-color: #000; color: #fff; }
+  .stat.attention span { color: #CFCFCF; }
+
+  /* ---------- body ---------- */
+  main { padding: 24px clamp(20px, 4vw, 48px) 48px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+  .wide { grid-column: 1 / -1; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; }
+  h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 14px; color: var(--slate); font-size: 14px; }
+  .head { display: flex; align-items: flex-start; gap: 12px; }
+  .head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  button, .btn { border: 1px solid #CFCFCF; background: var(--surface); padding: 7px 16px; border-radius: 99px; cursor: pointer; font-size: 14px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  button:hover, .btn:hover { border-color: #000; }
+  button.primary { background: #000; border-color: #000; color: #fff; font-weight: 600; }
+  button.primary:hover { background: #2A2A2A; }
+  button.call { border-color: var(--ink); }
+
+  /* live feed */
+  .feed { list-style: none; margin: 0; padding: 0; max-height: 470px; overflow: auto; }
+  .feed li { display: grid; grid-template-columns: 74px 12px 1fr; gap: 0 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .feed li:first-child { border-top: 0; }
+  .feed time { color: var(--slate); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .feed .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: #C5CAD8; }
+  .feed .dot.q { background: var(--ink); }
+  .feed .dot.lead { background: #000; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #000; }
+  .feed .dot.cb { background: var(--teal); }
+  .feed .dot.call { background: #8A8A8A; }
+  .feed .dot.err { background: var(--rose); }
+  .feed .what { font-weight: 600; }
+  .feed .said { color: var(--ink); }
+  .feed .reply { color: var(--slate); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .feed li.new { animation: arrive .6s ease-out; }
+  @keyframes arrive { from { background: #EFEFEF; } to { background: transparent; } }
+
+  /* callbacks */
+  .todo { list-style: none; margin: 0; padding: 0; }
+  .todo li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .todo li:first-child { border-top: 0; }
+  .todo .who { font-weight: 600; }
+  .todo .when { color: var(--teal); font-weight: 500; }
+  .todo .about { color: var(--slate); font-size: 14px; grid-column: 1; }
+  .todo button { grid-row: 1 / span 3; grid-column: 2; align-self: center; }
+  .todo li.done .who, .todo li.done .when, .todo li.done .about { text-decoration: line-through; opacity: .5; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-weight: 500; color: var(--slate); font-size: 13px; padding: 6px 10px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.first-line { color: var(--slate); font-size: 14px; max-width: 460px; }
+  .sub { display: block; color: var(--slate); font-size: 13px; }
+  .tag { display: inline-block; font-size: 13px; padding: 1px 10px; border-radius: 99px; background: #EEF0F6; color: var(--slate); white-space: nowrap; }
+  .tag.hot { background: #000; color: #fff; font-weight: 600; }
+  .tag.warm { background: #EDEDED; color: #000; }
+  .tag.cold { background: #EEF0F6; color: var(--slate); }
+  .tag.called { background: var(--teal-soft); color: var(--teal); }
+  .tag.failed { background: var(--rose-soft); color: var(--rose); }
+  .tag.test-run { background: #E8EBFF; color: #3A47A8; }
+  .empty { color: var(--slate); font-size: 15px; padding: 10px 0; }
+
+  /* add student */
+  .add { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .add input, .add select { padding: 7px 12px; border: 1px solid #CFCFCF; border-radius: 8px; font: inherit; font-size: 15px; background: #fff; }
+  .add input[name=name] { flex: 1 1 160px; } .add input[name=phone] { flex: 1 1 150px; } .add input[name=course] { flex: 1 1 160px; }
+  button.link { border: 0; background: none; padding: 4px 0; color: var(--slate); text-decoration: underline; font-size: 13px; }
+
+  /* call log */
+  .calls td { vertical-align: top; }
+  .calls .summary { max-width: 520px; }
+  details { margin-top: 6px; }
+  details summary { cursor: pointer; color: var(--teal); font-size: 14px; width: fit-content; }
+  .turns { list-style: none; margin: 8px 0 0; padding: 10px 12px; background: var(--paper); border-radius: 10px; max-height: 320px; overflow: auto; }
+  .turns li { padding: 5px 0; font-size: 14px; }
+  .turns b { display: inline-block; min-width: 56px; color: var(--slate); font-weight: 500; }
+  .turns .indic { display: block; color: var(--slate); margin-left: 60px; font-size: 13px; }
+  .dir { display: block; font-size: 13px; color: var(--slate); }
+  .setup { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: #F1F1F1; font-size: 14px; }
+  .setup code { background: #fff; padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+
+  /* try a question */
+  .try { display: flex; gap: 8px; flex-wrap: wrap; }
+  .try select, .try input { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .try input { flex: 1 1 220px; }
+  #answer { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--paper); font-size: 15px; }
+
+  #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 15px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 86vw; }
+  #toast.show { opacity: 1; }
+
+  section { min-width: 0; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } .chips { margin-left: 0; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .feed li.new { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img id="logo" alt="" hidden><span class="name" id="brandName">Masters' Union</span><span class="divider"></span><h1 id="title">Admissions voice agent</h1></div>
+  <span class="live"><i></i>Answering calls</span>
+  <span class="number">080 6426 5451</span>
+  <div class="chips" id="chips"></div>
+  <button id="copyHook" onclick="copyHook()" title="Paste this into Sarvam: Deploy, Inbound calls, Advanced, Webhook URL">Copy call log link</button>
+</header>
+<div class="stats">
+  <div class="stat attention"><b id="sCb">0</b><span>Callbacks to make</span></div>
+  <div class="stat"><b id="sLeads">0</b><span>Leads saved</span></div>
+  <div class="stat"><b id="sHot">0</b><span>Hot leads</span></div>
+  <div class="stat"><b id="sCalls">0</b><span>Calls logged</span></div>
+  <div class="stat"><b id="sQs">0</b><span>Questions answered</span></div>
+</div>
+
+<main>
+  <section>
+    <div class="head"><div><h2>Leads</h2><p class="lede">Saved at the end of each call, marked hot, warm or cold.</p></div>
+      <div class="actions"><a class="btn" href="/export/leads.csv">Download leads</a></div></div>
+    <table><thead><tr><th>Student</th><th>Course</th><th>Interest</th><th>Notes</th></tr></thead><tbody id="leads"></tbody></table>
+  </section>
+  <section>
+    <h2>Callbacks to make</h2>
+    <p class="lede">Students who asked to speak to a person, or asked something the agent could not answer.</p>
+    <ul class="todo" id="callbacks"></ul>
+    <p style="margin:14px 0 0"><a class="btn" href="/export/callbacks.csv">Download callbacks</a></p>
+  </section>
+  <section class="wide">
+    <div class="head">
+      <div><h2>Call log</h2><p class="lede">Every call the agent handled, with a short summary. Open a call to read the whole conversation.</p></div>
+      <div class="actions"><a class="btn" href="/export/calls.csv">Download call log</a></div>
+    </div>
+    <table class="calls"><thead><tr><th>When</th><th>Caller</th><th>Language</th><th>Length</th><th>What happened</th></tr></thead><tbody id="calls"></tbody></table>
+    <div class="setup" id="hookSetup" hidden></div>
+  </section>
+
+  <section class="wide">
+    <div class="head">
+      <div><h2>Calling list</h2><p class="lede" id="campaignState">Each student hears this first line, in their own language.</p></div>
+      <div class="actions">
+        <button class="primary" onclick="post('/campaign/start')">Start calling list</button>
+        <button onclick="post('/campaign/stop')">Stop</button>
+        <button onclick="if (confirm('Mark everyone as not called yet?')) post('/campaign/reset')">Reset</button>
+      </div>
+    </div>
+    <form class="add" onsubmit="addStudent(event)" aria-label="Add a student">
+      <input name="name" placeholder="Student name" required aria-label="Student name">
+      <input name="phone" placeholder="Mobile number" required inputmode="tel" aria-label="Mobile number">
+      <select name="language" aria-label="Language"><option>Telugu</option><option>Kannada</option><option>Tamil</option><option>Hindi</option><option>Malayalam</option><option>Marathi</option><option>Bengali</option><option>Gujarati</option><option>English</option></select>
+      <input name="course" placeholder="Course" value="PGP Applied AI" aria-label="Course">
+      <button class="primary">Add student</button>
+    </form>
+    <table><thead><tr><th>Student</th><th>Language</th><th>Course</th><th>Status</th><th>First line they hear</th><th></th></tr></thead><tbody id="students"></tbody></table>
+  </section>
+  <section>
+    <h2>Recent activity</h2>
+    <p class="lede">What the agent did on each call, newest first. Clears when the agent restarts.</p>
+    <ul class="feed" id="feed"></ul>
+  </section>
+  <section>
+    <h2>Check an answer</h2>
+    <p class="lede">See exactly what the agent will tell a student about a topic.</p>
+    <div class="try">
+      <select id="tAction" aria-label="What to try"><option value="get_info">Ask a question</option><option value="log_lead">Save a lead</option><option value="book_callback">Book a callback</option></select>
+      <input id="tInput" placeholder="hostel fees, scholarships, last date to apply" aria-label="Topic" onkeydown="if (event.key === 'Enter') tryIt()">
+      <button class="primary" onclick="tryIt()">Ask</button>
+    </div>
+    <div id="answer">The agent answers only from this information, then says it in the caller's language.</div>
+  </section>
+
+
+
+
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4500); };
+
+
+async function post(url, body = {}) {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (j.result) toast(j.result); refresh(); return j;
+}
+async function tryIt() {
+  const j = await fetch('/test/action', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: $('tAction').value, input: $('tInput').value }) }).then((r) => r.json());
+  $('answer').textContent = String(j.result || '').replace(/^NO_INFO:\s*/, 'No confirmed answer. ') || 'No answer.'; refresh();
+}
+
+// Plain-language version of each activity line.
+function describe(a) {
+  const r = String(a.result || '');
+  if (a.refused) return { cls: 'err', what: a.action === 'wrong address' ? 'Request to the wrong address' : 'Request blocked', said: a.input, reply: r };
+  switch (a.action) {
+    case 'get_info': return r.startsWith('NO_INFO')
+      ? { cls: 'cb', what: 'No confirmed answer, offered a callback', said: a.input, reply: '' }
+      : { cls: 'q', what: 'Answered a question', said: a.input, reply: r };
+    case 'log_lead': return { cls: 'lead', what: 'Saved a lead', said: String(a.input).split('|').slice(0, 3).join(' · '), reply: '' };
+    case 'book_callback': return { cls: 'cb', what: 'Booked a callback', said: String(a.input).split('|').filter((x) => x.trim()).join(' · '), reply: '' };
+    case 'call_student': return { cls: 'call', what: `Calling ${a.input}`, said: '', reply: r.replace(/^(Calling in \w+|TEST RUN[^:]*):\s*/, '') };
+    case 'calling_list': return { cls: 'call', what: r, said: '', reply: '' };
+    case 'call_ended': return { cls: 'call', what: `${a.input} ended`, said: '', reply: r };
+    default: return { cls: '', what: r, said: a.input, reply: '' };
+  }
+}
+
+let seen = new Set();
+async function refresh() {
+  let d; try { d = await fetch('/data').then((r) => r.json()); } catch { return; }
+  document.title = `${d.college} admissions voice agent`;
+  $('title').textContent = 'Admissions voice agent';
+  $('brandName').textContent = d.college;
+  if (d.hasLogo && $('logo').hidden) { $('logo').src = '/logo?' + Date.now(); $('logo').alt = d.college; $('logo').hidden = false; $('brandName').hidden = true; }
+  if (!d.hasLogo) { $('logo').hidden = true; $('brandName').hidden = false; }
+  $('chips').innerHTML = [
+    d.configured ? '<span class="chip ok">Outgoing calls on</span>' : '<span class="chip warn">Outgoing calls off</span>',
+    d.knowledgeReady ? `<span class="chip">${d.knowledgeReady} topics</span>` : '<span class="chip warn">No college information yet</span>',
+    `<span class="chip">Calling hours ${esc(d.hours)}</span>`,
+  ].join('');
+
+
+  const qs = d.activity.filter((a) => a.action === 'get_info' && !String(a.result).startsWith('NO_INFO')).length;
+  renderCalls(d);
+  $('sQs').textContent = qs;
+  $('sLeads').textContent = d.leads.length;
+  $('sHot').textContent = d.leads.filter((l) => l.interest === 'hot').length;
+  $('sCb').textContent = d.callbacks.filter((c) => !c.done).length;
+  $('campaignState').textContent = d.campaign.running ? `Calling now: ${d.campaign.current || 'next student'}` : 'Each student hears this first line, in their own language.';
+
+  $('feed').innerHTML = d.activity.length ? d.activity.map((a) => {
+    const x = describe(a), key = a.at + a.action + a.input, fresh = seen.size && !seen.has(key);
+    return `<li class="${fresh ? 'new' : ''}"><time>${esc(String(a.at).replace(/:\d\d(?=\s)/, ''))}</time><span class="dot ${x.cls}"></span><div><div class="what">${esc(x.what)}</div>${x.said ? `<div class="said">“${esc(String(x.said).trim())}”</div>` : ''}${x.reply ? `<div class="reply">${esc(x.reply)}</div>` : ''}</div></li>`;
+  }).join('') : '<li class="empty" style="display:block">No calls yet. Call 080 6426 5451 or press Call now below, and each step shows up here.</li>';
+  seen = new Set(d.activity.map((a) => a.at + a.action + a.input));
+
+  $('callbacks').innerHTML = d.callbacks.length ? d.callbacks.slice(0, 30).map((c) => `<li class="${c.done ? 'done' : ''}"><span class="who">${esc(c.name)}${c.language ? ` <span class="sub" style="display:inline">in ${esc(c.language)}</span>` : ''}</span><span class="when">${esc(c.when)}${c.phone ? ` · …${esc(c.phone.slice(-4))}` : ''}</span><span class="about">${esc(c.topic || 'General admissions questions')}</span><button onclick="post('/callbacks/done',{id:'${esc(c.id)}'})">${c.done ? 'Undo' : 'Mark done'}</button></li>`).join('')
+    : '<li class="empty" style="display:block">No callbacks yet. When a student wants a person, it lands here.</li>';
+
+  $('students').innerHTML = d.students.length ? d.students.map((s) => `<tr><td><b>${esc(s.name)}</b><span class="sub">…${esc(s.phone.slice(-4))}</span></td><td>${esc(s.language)}</td><td>${esc(s.course)}</td><td><span class="tag ${esc(String(s.status).replace(/\s+/g, '-'))}">${s.status === 'pending' ? 'Not called' : esc(s.status)}</span>${s.at ? `<span class="sub">${esc(s.at)}</span>` : ''}</td><td class="first-line">${esc(s.opening)}</td><td><button class="call" onclick="post('/campaign/call',{phone:'${esc(s.phone)}'})">Call now</button><br><button class="link" onclick="if (confirm('Remove ${esc(s.name)} from the calling list?')) post('/students/remove',{phone:'${esc(s.phone)}'})">Remove</button></td></tr>`).join('')
+    : '<tr><td colspan="6" class="empty">No students yet. Add one with the form above.</td></tr>';
+
+  $('leads').innerHTML = d.leads.length ? d.leads.slice(0, 50).map((l) => `<tr><td><b>${esc(l.name)}</b><span class="sub">${esc(l.language)} · ${esc(l.at)}</span></td><td>${esc(l.course)}</td><td><span class="tag ${esc(l.interest)}">${esc(l.interest)}</span></td><td class="first-line">${esc(l.notes)}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="empty">No leads yet. The agent saves one at the end of each call.</td></tr>';
+}
+async function addStudent(e) {
+  e.preventDefault();
+  const f = e.target, j = await post('/students/add', { name: f.name.value, phone: f.phone.value, language: f.language.value, course: f.course.value });
+  if (String(j.result || '').startsWith('Added')) { f.name.value = ''; f.phone.value = ''; }
+}
+let hookUrl = '';
+async function copyHook() {
+  if (!hookUrl) return toast('The link appears once the agent is connected to the internet.');
+  try { await navigator.clipboard.writeText(hookUrl); toast('Call log link copied. Paste it in Sarvam: Deploy, Inbound calls, Advanced, Webhook URL.'); }
+  catch { prompt('Copy this link:', hookUrl); }
+}
+const mins = (sec) => sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : '—';
+let lastCallsHtml = '';
+function renderCalls(d) {
+  hookUrl = d.webhookUrl || '';
+  const calls = d.calls || [];
+  $('sCalls').textContent = calls.length;
+  const html = calls.length ? calls.slice(0, 60).map((c) => `<tr>
+      <td>${esc(c.at)}<span class="dir">${esc(c.direction)}</span></td>
+      <td><b>${esc(c.name || 'Unknown caller')}</b><span class="sub">${c.phone ? '…' + esc(c.phone.slice(-4)) : ''}</span></td>
+      <td>${esc((c.languages || []).join(', ') || '—')}</td>
+      <td>${mins(c.duration)}</td>
+      <td class="summary">${esc(c.summary)}${(c.transcript || []).length ? `<details data-id="${esc(c.id)}"><summary>Read the conversation</summary><ul class="turns">${c.transcript.map((t) => `<li><b>${esc(t.role)}</b>${esc(t.en)}${t.indic && t.indic !== t.en ? `<span class="indic">${esc(t.indic)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}</td>
+    </tr>`).join('')
+    : '<tr><td colspan="5" class="empty">No calls logged yet.</td></tr>';
+  // Only redraw when a new call arrives, and keep open conversations open, so they don't close while you read.
+  if (html !== lastCallsHtml) {
+    const open = [...document.querySelectorAll('#calls details[open]')].map((x) => x.dataset.id);
+    $('calls').innerHTML = html;
+    lastCallsHtml = html;
+    open.forEach((id) => { const el = [...document.querySelectorAll('#calls details')].find((x) => x.dataset.id === id); if (el) el.open = true; });
+  }
+  $('hookSetup').hidden = calls.length > 0;
+  $('hookSetup').innerHTML = 'To log every call, click <b>Copy call log link</b> at the top, then in Sarvam open Deploy, Inbound calls, your inbound, Advanced, and paste it into <b>Webhook URL</b>. If the agent restarts and its address changes, paste the new link again.';
+}
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

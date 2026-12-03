@@ -1,0 +1,16 @@
+# secrets
+.env
+# live data the agent writes (student names, numbers, conversations)
+students.csv
+leads.json
+callbacks.json
+calls.json
+call-status.json
+transcripts/
+last-request.json
+last-webhook.json
+last-outbound.json
+tunnel-url.txt
+# your own logo file
+logo.*
+node_modules/

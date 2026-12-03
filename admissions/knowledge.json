@@ -1,0 +1,418 @@
+{
+  "college": {
+    "name": "Masters' Union",
+    "short_name": "Masters' Union",
+    "about": "Masters' Union is in Gurugram. Its PGP in Applied AI and Agentic Systems is a 15 month, hands-on programme where students build a real AI system every term.",
+    "admissions_phone": "+91 8929361765",
+    "admissions_email": "pgadmissions@mastersunion.org",
+    "sources": "AI & AS Brochure - Masters' Union; PGP Masters' Union Hostel Arrangements; mastersunion.org programme and admissions pages (checked 3 Dec 2026)",
+    "website": "mastersunion.org",
+    "address": "Ground Floor, Tower C, DLF Cyber Park, Plot No. 405 B, Sector 20, Udyog Vihar Phase III, Gurugram, Haryana 122008"
+  },
+  "topics": [
+    {
+      "title": "About the programme",
+      "keywords": [
+        "programme:1",
+        "program:1",
+        "course:1",
+        "pgp",
+        "applied ai",
+        "agentic",
+        "about",
+        "overview",
+        "duration",
+        "how long",
+        "months",
+        "terms:1"
+      ],
+      "answer": "The PGP in Applied AI and Agentic Systems is a 15 month programme at the Gurugram campus. It has 6 terms, and students build 6 real AI systems, one every term. The focus is hands-on, project-based learning to build and deploy real AI systems and agents."
+    },
+    {
+      "title": "Offline and online formats",
+      "keywords": [
+        "offline",
+        "online",
+        "weekday",
+        "weekend",
+        "full time",
+        "part time",
+        "working:1",
+        "job:1",
+        "professional",
+        "on campus",
+        "mode",
+        "format",
+        "classes:1"
+      ],
+      "answer": "There are two formats. The offline weekday programme is full time on the Gurugram campus, for freshers and recent BCA or B.Tech graduates, and includes placement support and internship help. The online weekend programme has live weekend classes plus flexible weekday work, for working professionals in tech roles, with career transition support."
+    },
+    {
+      "title": "Eligibility",
+      "keywords": [
+        "eligibility",
+        "eligible",
+        "qualification",
+        "degree",
+        "bca",
+        "btech",
+        "b.tech",
+        "graduate",
+        "fresher",
+        "final year",
+        "experience",
+        "who can apply",
+        "can i apply"
+      ],
+      "answer": "You need a bachelor's degree with a logical or quantitative foundation. BCA, B.Tech and CS-related graduates are the main fit, including final year students, and STEM is preferred, but strong analytical students from any discipline are considered. Freshers and professionals with up to 5 years of experience can apply, and comfort with coding, data or analytics tools helps."
+    },
+    {
+      "title": "Selection process and how to apply",
+      "keywords": [
+        "apply",
+        "application",
+        "selection",
+        "process",
+        "steps",
+        "test",
+        "exam",
+        "entrance",
+        "interview",
+        "admission process",
+        "how to join",
+        "procedure"
+      ],
+      "answer": "There are four steps. First, fill the online application. Second, shortlisted candidates take a timed online scholastic technical test on logical reasoning, maths and statistics, and programming basics, and there is a practice test on the website. Third, an in-person technical interview with data scientists, AI engineers or faculty. Fourth, the admission decision: accepted, waitlisted or not selected. If accepted, you confirm your seat by paying the 75 thousand rupee admission fee within the time given in the offer."
+    },
+    {
+      "title": "Programme fees",
+      "keywords": [
+        "fee",
+        "fees",
+        "cost",
+        "tuition",
+        "price",
+        "amount",
+        "how much",
+        "kitna",
+        "payment",
+        "installment",
+        "instalment",
+        "total",
+        "programme fee",
+        "programme fees",
+        "course fee",
+        "course fees"
+      ],
+      "answer": "The total is 22 lakh 65 thousand rupees: a non-refundable admission fee of 75 thousand rupees to confirm the seat, and tuition of 21 lakh 90 thousand rupees, paid as 10 lakh 95 thousand rupees when the programme starts and 10 lakh 95 thousand rupees after 3 months. Scholarships reduce the tuition."
+    },
+    {
+      "title": "Scholarships and loans",
+      "keywords": [
+        "scholarship",
+        "scholarships",
+        "discount",
+        "concession",
+        "waiver",
+        "financial",
+        "loan",
+        "loans",
+        "afford",
+        "money"
+      ],
+      "answer": "There are merit-based scholarships for strong academics, experience and technical aptitude, and need-based scholarships for students with financial constraints. More than 90 scholarships are given for the postgraduate batch, up to 100 percent of the programme fee. For example, with a 20 percent scholarship tuition is 17 lakh 52 thousand rupees, with 30 percent it is 15 lakh 33 thousand, and with 50 percent it is 10 lakh 95 thousand. Loans can cover 100 percent of the programme and hostel fees."
+    },
+    {
+      "title": "Curriculum",
+      "keywords": [
+        "curriculum",
+        "syllabus",
+        "subjects",
+        "terms",
+        "term",
+        "learn",
+        "study",
+        "topics",
+        "rag",
+        "machine learning",
+        "mlops",
+        "agents"
+      ],
+      "answer": "It starts with Term 0, programming foundations in Python and maths for ML. Term 1 is data analytics and AI foundations, Term 2 agents and automation, Term 3 applied machine learning, Term 4 RAG, neural networks and data engineering, Term 5 domain AI and enterprise ML design with electives, and Term 6 MLOps, governance and AI leadership."
+    },
+    {
+      "title": "Projects you build",
+      "keywords": [
+        "project",
+        "projects",
+        "build",
+        "hands on",
+        "practical",
+        "portfolio",
+        "outclass",
+        "real world",
+        "systems"
+      ],
+      "answer": "Students build 6 real AI systems in 6 terms: an AI chatbot challenge, an agentic AI accelerator for business, an ML consulting garage with industry data, a RAG system building challenge, and AI immersions in retail, health and finance. You graduate with a portfolio of real AI products."
+    },
+    {
+      "title": "Faculty and mentors",
+      "keywords": [
+        "faculty",
+        "teachers",
+        "professors",
+        "mentors",
+        "who teaches",
+        "cto",
+        "ctos",
+        "experts",
+        "industry"
+      ],
+      "answer": "Courses are taught by AI practitioners from companies like Amazon, Microsoft and PayPal, with guest sessions from global AI leaders and live sessions with more than 200 CTOs from leading companies."
+    },
+    {
+      "title": "Placements",
+      "keywords": [
+        "placement",
+        "placements",
+        "job",
+        "jobs",
+        "package",
+        "salary",
+        "ctc",
+        "lpa",
+        "recruiters",
+        "companies",
+        "career",
+        "internship"
+      ],
+      "answer": "The website shows an average CTC of 33.39 lakh, a highest CTC of 1 crore 28 lakh, and 30 international offers with an international average of 64 lakh. These numbers come from an audited report on earlier batches of Masters' Union's TBM programme, not this AI programme. The offline AI programme includes an internship, placement support and career coaching."
+    },
+    {
+      "title": "Startups and entrepreneurship",
+      "keywords": [
+        "startup",
+        "startups",
+        "entrepreneur",
+        "entrepreneurship",
+        "business",
+        "shark tank",
+        "founder",
+        "own company"
+      ],
+      "answer": "There is also an entrepreneurship pathway for students who want to build their own startups. Masters' Union students have been featured on Shark Tank India."
+    },
+    {
+      "title": "Campus location",
+      "keywords": [
+        "location",
+        "where",
+        "campus",
+        "address",
+        "city",
+        "gurugram",
+        "gurgaon",
+        "delhi",
+        "visit",
+        "campus visit",
+        "campus tour",
+        "come and see"
+      ],
+      "answer": "The campus is at DLF Cyber Park, Tower C, Sector 20, Udyog Vihar Phase 3, Gurugram, Haryana. You can book a campus visit on the website, mastersunion dot org."
+    },
+    {
+      "title": "Hostel fees",
+      "keywords": [
+        "hostel:1",
+        "accommodation:1",
+        "stay:1",
+        "room",
+        "rooms",
+        "single",
+        "double",
+        "sharing",
+        "rent",
+        "deposit",
+        "hostel fee:6",
+        "hostel fees:6",
+        "hostel cost",
+        "hostel charges",
+        "per month"
+      ],
+      "answer": "The hostel is in T block, Phase 3, Gurugram, for the full 15 months, in 1 bedroom-and-kitchen flats. A single room is 43,750 rupees a month, 6 lakh 56 thousand 250 rupees in total. A double room is 27,917 rupees a month, 4 lakh 18 thousand 755 rupees in total. Both include GST and the shuttle. There is a refundable security deposit of 50 thousand rupees, and at least 6 months must be paid upfront before hostel onboarding."
+    },
+    {
+      "title": "Hostel food",
+      "keywords": [
+        "hostel:1",
+        "food",
+        "mess",
+        "meals",
+        "meal",
+        "eat",
+        "veg",
+        "vegetarian",
+        "canteen",
+        "kitchen",
+        "cook"
+      ],
+      "answer": "Food is not included in the hostel fee. Students form a group and choose one approved food vendor together. Meals usually cost 7,000 to 8,500 rupees a month, paid directly to the vendor. Every room also has a kitchen with a mini fridge and an induction stove."
+    },
+    {
+      "title": "Hostel facilities",
+      "keywords": [
+        "hostel:1",
+        "facilities",
+        "amenities",
+        "ac",
+        "air conditioning",
+        "wifi",
+        "wi-fi",
+        "internet",
+        "laundry",
+        "washroom",
+        "bathroom",
+        "security",
+        "housekeeping",
+        "furnished",
+        "shuttle",
+        "bus",
+        "transport",
+        "travel"
+      ],
+      "answer": "Rooms are fully furnished and air conditioned, with an attached washroom and geyser, a TV, and Wi-Fi up to 100 Mbps. There is housekeeping, self-service laundry, 24/7 security with CCTV, power backup, a recreation area and a terrace dining area. A shuttle runs to campus in the morning and evening, about 20 minutes away."
+    },
+    {
+      "title": "Hostel safety and rules",
+      "keywords": [
+        "hostel:1",
+        "girls",
+        "boys",
+        "female",
+        "male",
+        "safe",
+        "safety",
+        "separate",
+        "rules",
+        "guests",
+        "visitors",
+        "parents",
+        "curfew",
+        "silent",
+        "parking",
+        "vehicle",
+        "bike",
+        "car"
+      ],
+      "answer": "The hostel is only for Masters' Union students. Girls and boys stay in separate flats or floors in the same building, and there is 24/7 security. Silent hours start at 10 pm. Guests can visit the common area, but room visits and overnight stays need approval from Student Affairs. There is no parking, so students are advised not to bring vehicles."
+    },
+    {
+      "title": "Hostel electricity charges",
+      "keywords": [
+        "electricity",
+        "power",
+        "current",
+        "bill",
+        "unit",
+        "units",
+        "diesel"
+      ],
+      "answer": "Room electricity is not included. It costs 12 rupees per unit plus a fixed 150 rupees a month for diesel backup, on a prepaid or postpaid meter. Common area electricity is covered by Masters' Union."
+    },
+    {
+      "title": "Hostel refunds",
+      "keywords": [
+        "refund",
+        "refunds",
+        "cancel",
+        "opt out",
+        "leave hostel",
+        "money back"
+      ],
+      "answer": "The security deposit is refunded at the end, minus any damages. But if you opt in and later opt out, the deposit is not refunded, and there is no refund for months you are away on an internship or placement."
+    },
+    {
+      "title": "Contact the admissions team",
+      "keywords": [
+        "contact",
+        "phone",
+        "number",
+        "email",
+        "mail",
+        "call",
+        "reach",
+        "talk to someone",
+        "counsellor",
+        "office"
+      ],
+      "answer": "You can call the admissions team at plus 91 89293 61765, or email pgadmissions at mastersunion dot org. For hostel questions, email pgpstudentaffairs at mastersunion dot org."
+    },
+    {
+      "title": "Class profile",
+      "keywords": [
+        "class",
+        "batch size",
+        "students",
+        "diversity",
+        "girls in class",
+        "female",
+        "states",
+        "classmates",
+        "who studies"
+      ],
+      "answer": "Students come from more than 60 cities and 20 states, and about 28 percent are women."
+    },
+    {
+      "title": "Application deadlines and intake dates",
+      "keywords": [
+        "last date",
+        "deadline",
+        "dates",
+        "date",
+        "when",
+        "closing",
+        "intake",
+        "batch",
+        "start date",
+        "classes start",
+        "commencement",
+        "application fee:6",
+        "form fee:6",
+        "next batch",
+        "next intake",
+        "rounds",
+        "round"
+      ],
+      "answer": "The application rounds for the August 2026 batch are closed; the last round closed on 8 August 2026, and the application fee was 500 rupees per round. Dates for the next batch are not on the website yet, so the admissions team will call back with them."
+    },
+    {
+      "title": "Cutoff marks",
+      "keywords": [
+        "cutoff",
+        "cut off",
+        "percentage",
+        "minimum marks",
+        "cgpa",
+        "gpa",
+        "marks",
+        "score"
+      ],
+      "answer": "The website does not publish a minimum cutoff. The decision is a holistic review of your application, the technical test and the interview."
+    },
+    {
+      "title": "Documents needed",
+      "keywords": [
+        "document",
+        "documents",
+        "certificate",
+        "certificates",
+        "marksheet",
+        "marks card",
+        "transcript",
+        "papers",
+        "id proof"
+      ],
+      "answer": "For the application you need your academic transcripts, like your BCA or B.Tech marks, basic identity details, and proof of work experience if you have any. Certificates, projects and a 2 minute video introduction shared as a Google Drive link are optional but help."
+    }
+  ]
+}
